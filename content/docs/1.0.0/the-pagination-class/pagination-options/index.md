@@ -83,3 +83,12 @@ $pagination->setOptions($options);
 ```
 
 In this example, we're setting the CSS class for the active page to 'active-page', displaying 5 pages in the navigation, and rewriting the pagination links to use '/' as the transition string and '.html' as the file extension.
+
+### Rewritten links and the URL passed to `pagine()`
+
+With `rewriteLinks` enabled and the options above, `$pagination->pagine('/products.html?color=red#list')` generates:
+
+- page 1: `/products.html?color=red#list`
+- page 2: `/products/p2.html?color=red#list`
+
+The page number and the extension are only removed from the end of the path of the URL you pass (so `/products/p3.html` and `/products.html` give the same links), the querystring and the fragment always stay at the end of the links, and `&` is output as `&amp;`.

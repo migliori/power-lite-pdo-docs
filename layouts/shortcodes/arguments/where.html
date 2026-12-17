@@ -3,9 +3,9 @@
 {{ end }}
 
 {{ if .Get "description" }}
-An array of SQL WHERE conditions
+An array of SQL WHERE conditions. Use the <code>ILIKE</code> / <code>NOT ILIKE</code> operators for a case-insensitive <code>LIKE</code>: PowerLite PDO translates them for the connected driver (native <code>ILIKE</code> with PostgreSQL, <code>UPPER(field) LIKE</code> with Firebird and Oracle, plain <code>LIKE</code> with MySQL and the other drivers).
 {{ end }}
 
 {{ if .Get "examples" }}
-<pre class="{{ .Page.Site.Params.arguments_code_class }}">['status' => 'active']<br>['users.id' => 'profiles.user_id']<br>['users.id >' => 10]<br>['users.id >' => 10, 'users.username LIKE' => '%me%']</pre>
+<pre class="{{ .Page.Site.Params.arguments_code_class }}">['status' => 'active']<br>['users.id' => 'profiles.user_id']<br>['users.id >' => 10]<br>['users.id >' => 10, 'users.username LIKE' => '%me%']<br>['users.username ILIKE' => '%me%']</pre>
 {{ end }}

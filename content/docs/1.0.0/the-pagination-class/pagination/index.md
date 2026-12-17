@@ -97,6 +97,15 @@ echo $pagination->pagine($url);
 
 This code generates pagination links for the URL `/examples/pagination-examples.php`.
 
+The URL is HTML-escaped in the `href` attributes (an already escaped URL is not escaped twice), so it is safe to pass `$_SERVER['REQUEST_URI']`. A querystring and a fragment (`#top`) in the URL are kept, at the end of every link.
+
+### Good to know ### {#goodToKnow .mt-5}
+
+- The current page comes from `setCurrentPage()` or from the querystring (`?p=2` by default). It is always kept between 1 and the number of pages: a negative, zero or non-numeric value gives the first page, a value beyond the last page gives the last one.
+- When no record matches, `select()` does not throw: `getTotalRecordsCount()`, `getNumberOfPages()` and `getCurrentNumberOfRecords()` return `0`, `fetch()` returns `false` and `pagine()` returns an empty string.
+- A number of records per page lower than 1, given to the constructor or to `setRecordsPerPage()`, is raised to 1.
+- `getNumberOfPages()` and `getCurrentNumberOfRecords()` return `0` until `select()` has been called.
+
 For more advanced usage, such as setting the number of records per page or customizing the pagination links, refer to the next page about [Pagination Options](/docs/{{< param "doc_version">}}/pagination-options/).
 
 Please note that this guide provides a basic overview of how to use the `Pagination` class. For more detailed examples, refer to the `examples/pagination-examples.php` file.
