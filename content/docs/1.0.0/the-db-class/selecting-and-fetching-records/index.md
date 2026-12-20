@@ -32,6 +32,7 @@ This page provides a practical guide on how to use the `Db` class for selecting 
 - [Db::selectValue](/docs/{{< param "doc_version">}}/db-selecting-and-fetching-records/#selectvalue)
 - [Db::selectCount](/docs/{{< param "doc_version">}}/db-selecting-and-fetching-records/#selectcount)
 - [Db::numRows](/docs/{{< param "doc_version">}}/db-selecting-and-fetching-records/#numrows)
+- [Db::getMaximumValue](/docs/{{< param "doc_version">}}/db-selecting-and-fetching-records/#getmaximumvalue)
 
 <!--more-->
 
@@ -296,6 +297,8 @@ In this example, we are counting the number of records in the 'users' table wher
 
 The `Db::numRows()` method returns the number of rows affected by the last executed SQL statement.
 
+The count is always returned as an `int`, whatever the driver (some drivers, such as oci, firebird or pdo_mysql before PHP 8.1, return numbers as strings), or `false` on failure.
+
 ### Method Signature ### {#numRowsMethodSignature .mt-5}
 
 ```php
@@ -314,5 +317,42 @@ echo $rowCount; // Outputs the number of active users retrieved
 ```
 
 In this example, after executing a SELECT statement to retrieve all active users from the 'users' table, we use the `numRows()` method to get the number of rows returned by the query.
+
+</article>
+
+{{< separator >}}
+
+<article>
+
+## getMaximumValue()
+
+The `Db::getMaximumValue()` method returns the maximum value of a field in a table. It runs a `SELECT MAX()` query, so NULL values are ignored on every driver.
+
+An integer value is always returned as an `int`, whatever the driver. Other values (dates, decimals, text, integers beyond `PHP_INT_MAX`) are returned as the driver gives them. The method returns `false` if no value is found (empty table, or NULL values only).
+
+### Method Signature ### {#getMaximumValueMethodSignature .mt-5}
+
+```php
+public function getMaximumValue(string $table, string $field): mixed
+```
+
+### Arguments Summary ### {#getMaximumValueArgumentsSummary .mt-5}
+
+| Argument Name | Argument Type | Description | Examples |
+| --- | --- | --- | --- |
+| $table | string | The name of the table. | `'users'` |
+| $field | string | The name of the field. Qualified field names are accepted. | `'id'`, `'users.id'` |
+
+### Examples ### {#getMaximumValueExamples .mt-5}
+
+{{< heading level="4" heading="Basic Example" small="Db::getMaximumValue()" >}}
+
+```php
+$maxId = $db->getMaximumValue('users', 'id');
+
+echo $maxId; // Outputs the highest id of the 'users' table, e.g. 356
+```
+
+In this example, we get the highest `id` of the 'users' table. The value is returned as an `int`, or `false` if the table is empty.
 
 </article>
