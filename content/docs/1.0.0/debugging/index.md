@@ -5,6 +5,8 @@ date: 2024-03-31T10:08:31+02:00
 draft: false
 description: "The Debugging section of PowerLite PDO documentation is your resource for understanding and implementing effective debugging techniques."
 noindex: false
+aliases:
+  - /docs/1.0.0/debugging/
 comments: false
 nav_weight: 700
 nav_icon:

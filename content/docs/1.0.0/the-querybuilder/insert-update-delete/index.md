@@ -143,6 +143,6 @@ $queryBuilder->delete('users', ['id' => 1])->execute();
 
 ## Debugging
 
-See [Debugging](/docs/{{< param "doc_version">}}/debugging/)
+See [Debugging](/docs/{{< param "doc_version">}}/debugging-in-powerlitepdo/)
 
 </article>
