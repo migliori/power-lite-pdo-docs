@@ -87,7 +87,7 @@ Notes:
 
 ## Security
 
-To optimize the security of your connection parameters, please refer to the [Security](/docs/{{< param "doc_version" >}}/security) section.
+To optimize the security of your connection parameters, please refer to the [Security](/docs/{{< param "doc_version" >}}/security/) section.
 
 ## Choosing Your Database Interaction Style
 

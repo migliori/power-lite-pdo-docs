@@ -1,9 +1,10 @@
 ---
-title: "Pagination - Options"
-linkTitle: "Pagination Options"
+title: "Pagination Options: Markup, CSS Classes and URL Rewriting"
+linkTitle: "Pagination - Options"
+url: /docs/1.0.0/pagination-options/ # pinned: the permalinks are built from the title
 date: 2024-03-29T12:00:36+01:00
 draft: false
-description: "Learn how to customize your pagination with various options."
+description: "Customize the PowerLite PDO pagination links: CSS classes, First/Previous/Next/Last markup, number of pages displayed, querystring name and rewritten URLs."
 noindex: false
 comments: false
 nav_weight: 300
@@ -55,7 +56,7 @@ The PaginationOptions class represents the options for pagination. Here are the 
 - `$nextMarkup`: The markup for the "Next" button. Default is '<i class="fas fa-angle-right"></i>'.
 - `$lastMarkup`: The markup for the "Last" button. Default is '<i class="fas fa-angle-double-right"></i>'.
 - `$navLength`: The number of pages to display in the navigation. Default is 2.
-- `$querystring`: The query string to append to the pagination links. E.g.`: 'p' for page. Default is 'p'.
+- `$querystring`: The query string to append to the pagination links. The default, 'p', gives links such as `?p=2`.
 - `$rewriteLinks`: Indicates whether to rewrite the pagination links. Default is false.
 - `$rewriteTransition`: The transition string used for rewriting the pagination links. Default is '&'.
 - `$rewriteExtension`: The file extension used for rewriting the pagination links. Default is ''.
@@ -92,3 +93,8 @@ With `rewriteLinks` enabled and the options above, `$pagination->pagine('/produc
 - page 2: `/products/p2.html?color=red#list`
 
 The page number and the extension are only removed from the end of the path of the URL you pass (so `/products/p3.html` and `/products.html` give the same links), the querystring and the fragment always stay at the end of the links, and `&` is output as `&amp;`.
+
+## Next Steps
+
+- [Select and paginate results](/docs/{{< param "doc_version" >}}/pagination-select-and-paginate-results/): the step-by-step guide to the `Pagination` class
+- [The Pagination class](/docs/{{< param "doc_version" >}}/the-pagination-class/): overview and list of the main methods

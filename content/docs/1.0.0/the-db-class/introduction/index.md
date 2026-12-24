@@ -69,3 +69,11 @@ This code calls the `getQueryBuilder()` method on the `Db` instance to retrieve 
 ## PDO Driver Manager
 
 The `DriverManager` class is responsible for managing the PDO drivers. It provides a method to get the appropriate driver based on the database type. The `DriverManager` class is used internally by the `Db` class to manage the PDO connection. You can find more details about the `DriverManager` class in the DriverManager.php file.
+
+## Next Steps
+
+- [Select records, rows, values and counts](/docs/{{< param "doc_version" >}}/db-selecting-and-fetching-records/)
+- [Execute your own SQL queries](/docs/{{< param "doc_version" >}}/db-sql-query-execution/)
+- [Insert, update and delete records](/docs/{{< param "doc_version" >}}/db-insert-update-delete/)
+- [List the tables and columns of a database](/docs/{{< param "doc_version" >}}/db-database-structure-information/)
+- [Protect your credentials and prevent SQL injection](/docs/{{< param "doc_version" >}}/security/)

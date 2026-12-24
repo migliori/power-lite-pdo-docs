@@ -70,3 +70,8 @@ The `DriverManager` class is responsible for managing the PDO drivers. It provid
 ## Next Steps
 
 This introduction has only scratched the surface of what the QueryBuilder can do. In the following sections of the documentation, we'll dive deeper into its capabilities, with detailed examples and explanations of its various methods and features. From basic CRUD operations to complex joins and subqueries, the QueryBuilder has you covered.
+
+- [Build SELECT queries](/docs/{{< param "doc_version" >}}/query-builder-selecting-and-fetching-records/) with the fluent methods
+- [Insert, update and delete records](/docs/{{< param "doc_version" >}}/query-builder-insert-update-delete/)
+- [Execute raw and prepared SQL queries](/docs/{{< param "doc_version" >}}/query-builder-sql-query-execution/)
+- [Manage transactions](/docs/{{< param "doc_version" >}}/query-builder-transaction-management/)

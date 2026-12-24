@@ -1,9 +1,10 @@
 ---
-title: "Db - Selecting and Fetching Records"
-linkTitle: "Selecting and Fetching Records"
+title: "Db Class: Select Records, Rows, Values and Counts"
+linkTitle: "Db - Selecting and Fetching Records"
+url: /docs/1.0.0/db-selecting-and-fetching-records/ # pinned: the permalinks are built from the title
 date: 2024-03-28T11:59:00+01:00
 draft: false
-description: "The Db class offers a range of methods for selecting records, specific rows, values, or the count of records. The ability to apply joins, conditions, and parameters across all these methods enhances the flexibility of your database operations."
+description: "Run SELECT queries in a single PHP call with the Db class: select(), selectRow(), selectValue(), selectCount(), numRows() and getMaximumValue()."
 noindex: false
 comments: false
 nav_weight: 200
@@ -33,6 +34,8 @@ This page provides a practical guide on how to use the `Db` class for selecting 
 - [Db::selectCount](/docs/{{< param "doc_version">}}/db-selecting-and-fetching-records/#selectcount)
 - [Db::numRows](/docs/{{< param "doc_version">}}/db-selecting-and-fetching-records/#numrows)
 - [Db::getMaximumValue](/docs/{{< param "doc_version">}}/db-selecting-and-fetching-records/#getmaximumvalue)
+
+Each method takes the whole query as arguments and runs it in one call. If you prefer to build the query step by step with chained methods, see [Selecting and Fetching Records with the Query Builder](/docs/{{< param "doc_version" >}}/query-builder-selecting-and-fetching-records/). To split the results into pages, use the [Pagination class](/docs/{{< param "doc_version" >}}/the-pagination-class/), which takes the same arguments.
 
 <!--more-->
 

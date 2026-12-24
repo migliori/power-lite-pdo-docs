@@ -1,9 +1,10 @@
 ---
-title: "Query Builder - SQL Query Execution"
-linkTitle: "SQL Query Execution"
+title: "Query Builder: Execute Raw and Prepared SQL Queries"
+linkTitle: "Query Builder - SQL Query Execution"
+url: /docs/1.0.0/query-builder-sql-query-execution/ # pinned: the permalinks are built from the title
 date: 2024-03-29T07:47:15+01:00
 draft: false
-description: "PowerLite PDO's QueryBuilder offers a streamlined approach to SQL query execution. Learn the essentials of creating and executing SQL queries."
+description: "Run your own SQL with the PowerLite PDO Query Builder: raw queries, prepared queries with named placeholders, and how to fetch the results in PHP."
 noindex: false
 comments: false
 nav_weight: 300
@@ -26,6 +27,8 @@ images:
 ---
 
 This page provides a comprehensive guide on how to use the `QueryBuilder::query()` method to execute SQL queries using prepared or non-prepared SQL strings.
+
+Use `query()` when you already have the SQL, or when it is too specific for the fluent methods. To build a SELECT query step by step, see [Selecting and Fetching Records](/docs/{{< param "doc_version" >}}/query-builder-selecting-and-fetching-records/). To run a query and pass its placeholders in a single call, see [`Db::query()`](/docs/{{< param "doc_version" >}}/db-sql-query-execution/).
 
 <!--more-->
 
@@ -76,13 +79,13 @@ public function execute() : self
 
 ### Examples ### {#queryExamples .mt-5}
 
-{{< heading level="4" heading="SELECT query with non-prepared SQL" class="mt-5" small="Db::query()" >}}
+{{< heading level="4" heading="SELECT query with non-prepared SQL" class="mt-5" small="QueryBuilder::query()" >}}
 
 ```php
 $queryBuilder->query("SELECT * FROM users WHERE name = 'John'")->execute();
 ```
 
-{{< heading level="4" heading="UPDATE query with non-prepared SQL" class="mt-5" small="Db::query()" >}}
+{{< heading level="4" heading="UPDATE query with non-prepared SQL" class="mt-5" small="QueryBuilder::query()" >}}
 
 ```php
 $queryBuilder->query("UPDATE users SET name = 'Jane' WHERE id = 1")->execute();
@@ -112,20 +115,33 @@ public function placeholders(array $values): self
 
 ### Examples ### {#queryPreparedExamples .mt-5}
 
-{{< heading level="4" heading="SELECT query with prepared SQL" class="mt-5" small="Db::query()" >}}
+{{< heading level="4" heading="SELECT query with prepared SQL" class="mt-5" small="QueryBuilder::query()" >}}
 
 ```php
-$queryBuilder = new QueryBuilder();
 $queryBuilder->query("SELECT * FROM users WHERE name = :name")
              ->placeholders(['name' => 'John'])->execute();
 ```
 
-{{< heading level="4" heading="UPDATE query with prepared SQL" class="mt-5" small="Db::query()" >}}
+{{< heading level="4" heading="UPDATE query with prepared SQL" class="mt-5" small="QueryBuilder::query()" >}}
 
 ```php
-$queryBuilder = new QueryBuilder();
 $queryBuilder->query("UPDATE users SET name = :newName WHERE id = :id")
              ->placeholders(['newName' => 'Jane', 'id' => 1])->execute();
 ```
 
+### Fetching the Results ### {#queryFetchResults .mt-5}
+
+After a SELECT query, read the records with `fetch()` or `fetchAll()`, and count them with `numRows()`:
+
+```php
+$queryBuilder->query("SELECT id, name FROM users WHERE status = :status")
+             ->placeholders(['status' => 'active'])->execute();
+
+while ($record = $queryBuilder->fetch()) {
+    echo $record->id . ', ' . $record->name;
+}
+```
+
 </article>
+
+For the risks of raw queries and the values that cannot be bound, see [Preventing SQL Injection](/docs/{{< param "doc_version" >}}/security/#preventing-sql-injection).

@@ -1,9 +1,10 @@
 ---
-title: "Db - Database Structure Information"
-linkTitle: "Database Structure Information"
+title: "List Database Tables and Columns in PHP with the Db Class"
+linkTitle: "Db - Database Structure Information"
+url: /docs/1.0.0/db-database-structure-information/ # pinned: the permalinks are built from the title
 date: 2024-03-29T09:02:14+01:00
 draft: false
-description: "Get detailed insights into the database structure with PowerLite PDO"
+description: "Get the tables of a database and the names, types, keys and default values of their columns in PHP, with getTables(), getColumns() and getColumnsNames()."
 noindex: false
 comments: false
 nav_weight: 700
@@ -26,6 +27,8 @@ images:
 ---
 
 This page provides a comprehensive guide on how to use the `Db` class to retrieve information about the database structure. It includes practical code samples for each method.
+
+These methods are useful to build admin panels, code generators, export tools or installers, which have to work with tables they do not know in advance. The SQL query is adapted to the driver in use, so your code does not depend on `SHOW TABLES` or `information_schema`.
 
 <!--more-->
 
@@ -150,7 +153,6 @@ public function getColumnsNames(string $table, ?string $debug = null): mixed
 ### Examples ### {#getColumnsNamesExamples .mt-5}
 
 ```php
-$db = new Db();
 $columnNames = $db->getColumnsNames('users');
 
 var_dump($columnNames);
@@ -159,3 +161,25 @@ var_dump($columnNames);
 In this example, we are fetching the column names of the 'users' table.
 
 </article>
+
+{{< separator >}}
+
+## Example: Display Any Table {.mt-5}
+
+This example combines `getColumnsNames()` with [`Db::select()`](/docs/{{< param "doc_version" >}}/db-selecting-and-fetching-records/#select) to display a table without knowing its columns:
+
+```php
+$table = 'users';
+$columns = $db->getColumnsNames($table);
+
+if ($columns !== false) {
+    echo implode(' | ', $columns) . "\n";
+
+    $db->select($table, $columns);
+    while ($row = $db->fetch(PDO::FETCH_ASSOC)) {
+        echo implode(' | ', $row) . "\n";
+    }
+}
+```
+
+If the table name comes from the user, check first that it is in the array returned by `getTables()`: a table name [cannot be bound as a placeholder](/docs/{{< param "doc_version" >}}/security/#check-table-names-column-names-and-sort-orders).

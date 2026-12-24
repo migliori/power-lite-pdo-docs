@@ -1,8 +1,9 @@
 ---
-title: "Security"
-# linkTitle:
+title: "Secure Database Credentials and Prevent SQL Injection in PHP"
+linkTitle: "Security"
+url: /docs/1.0.0/security/ # pinned: the permalinks are built from the title
 draft: false
-description: "PowerLite PDO Security Documentation: Your guide to secure database connectivity in PHP applications using PowerLite PDO."
+description: "Keep your PDO credentials out of the vendor folder and the public root, load them from a .env file, and protect your PHP queries against SQL injection."
 noindex: false
 # comments: false
 nav_weight: 800
@@ -28,47 +29,130 @@ images:
 #         color: '#e24d0e'
 ---
 
-The connection file, located at `src/connection.php`, contains important information for connecting to your database. It includes constants such as `DB_NAME`, `DB_PASS`, `DB_PORT`, and others. These constants are crucial for establishing a secure connection to your database.
+Two things need protecting in an application that uses PowerLite PDO: the database credentials, and the SQL queries that receive user input. This page covers both.
 
-While the connection file is already secure in its current location, there are additional measures that can be taken to enhance its security. These measures ensure that the sensitive information contained within the file is protected from unauthorized access.
+<!--more-->
 
-## Enhancing the Security of the Connection File
+## Protecting the Database Credentials
+
+By default, the credentials are the constants defined in `vendor/migliori/power-lite-pdo/src/connection.php`: `PDO_DRIVER`, `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`, `DB_PORT` and `DB_CHARSET`. See [Getting Started](/docs/{{< param "doc_version" >}}/getting-started/) for their meaning.
+
+Editing this file is fine for a first test, but it lives in the `vendor` folder: Composer can overwrite it when the package is updated. The two methods below avoid this. They work because `connection.php` only defines the constants that your application has not already defined.
 
 ### Relocating the Connection File
 
-One method to enhance the security of the connection file is to relocate it out of the public document root. This adds an extra layer of protection by making the file inaccessible from the public web. To implement this, you need to modify the code in `src/bootstrap.php` to load the connection file from its new location.
+Create your own connection file outside the public document root, so that the web server can never serve it:
 
 ```php
-require_once '../path/to/connection.php';
+<?php
+// /config/connection.php, outside the public document root
+define('PDO_DRIVER', 'mysql');
+define('DB_HOST', 'localhost');
+define('DB_NAME', 'my_database');
+define('DB_USER', 'my_user');
+define('DB_PASS', 'my_password');
+define('DB_PORT', '3306');
+define('DB_CHARSET', 'utf8mb4');
 ```
+
+Then load it **before** `bootstrap.php`:
+
+```php
+use Migliori\PowerLitePdo\Db;
+
+require_once __DIR__ . '/../config/connection.php';
+
+$container = require_once __DIR__ . '/../vendor/migliori/power-lite-pdo/src/bootstrap.php';
+$db = $container->get(Db::class);
+```
+
+Define all the constants: any that is missing takes the default value from the package.
 
 ### Using dotenv
 
-An alternative way to enhance the security of your connection file is to use dotenv. dotenv is a zero-dependency module that loads environment variables from a `.env` file into `process.env`. This allows you to separate secrets from your source code. This is useful in a collaborative environment where you may not want to share your database login details with other developers.
-
-To use dotenv, you need to install it via composer:
+[phpdotenv](https://github.com/vlucas/phpdotenv) loads environment variables from a `.env` file into `$_ENV`. It keeps the secrets out of your source code, and lets each developer or server have its own settings.
 
 ```sh
 composer require vlucas/phpdotenv
 ```
 
-Then, you can load the `.env` file in your `src/bootstrap.php`:
+Create the `.env` file outside the public document root:
+
+```ini
+DB_HOST=localhost
+DB_NAME=my_database
+DB_USER=my_user
+DB_PASS="my_password"
+```
+
+Then use the variables to define the constants, again before loading `bootstrap.php`:
 
 ```php
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+use Migliori\PowerLitePdo\Db;
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__ . '/..');
 $dotenv->load();
+$dotenv->required(['DB_HOST', 'DB_NAME', 'DB_USER', 'DB_PASS']);
+
+define('PDO_DRIVER', 'mysql');
+define('DB_HOST', $_ENV['DB_HOST']);
+define('DB_NAME', $_ENV['DB_NAME']);
+define('DB_USER', $_ENV['DB_USER']);
+define('DB_PASS', $_ENV['DB_PASS']);
+define('DB_PORT', '3306');
+define('DB_CHARSET', 'utf8mb4');
+
+$container = require_once __DIR__ . '/../vendor/migliori/power-lite-pdo/src/bootstrap.php';
+$db = $container->get(Db::class);
 ```
 
-And access your variables like so:
+Add `.env` to your `.gitignore` so that it is never committed.
+
+## Preventing SQL Injection
+
+### Pass Values as Arrays or Placeholders
+
+When the `$where` argument is an associative array, the values are sent to PDO as placeholders and are never inserted into the SQL string:
 
 ```php
-$db = new Db(getenv('DB_NAME'), getenv('DB_PASS'));
+// Safe: the value is bound by PDO
+$db->select('users', ['id', 'name'], ['email' => $_POST['email']]);
 ```
 
-Remember to add your `.env` file to your `.gitignore` to ensure it's not committed to your repository.
+With your own SQL, write the placeholders yourself. This applies to the Db class and to the Query Builder:
 
-## Understanding the Connection Logic
+```php
+// Safe: prepared query with the Db class
+$db->query('SELECT id, name FROM users WHERE email = :email', ['email' => $_POST['email']]);
 
-The connection logic is handled by the `Db` class, which uses the constants defined in the connection file to establish a connection to the database. The `DriverManager` is responsible for managing the connection and the `QueryBuilder` is used to build and execute SQL queries.
+// Safe: prepared query with the Query Builder
+$queryBuilder->query('SELECT id, name FROM users WHERE email = :email')
+             ->placeholders(['email' => $_POST['email']])
+             ->execute();
+```
 
-By understanding how these components interact, you can better secure your application and protect your sensitive data.
+Never concatenate user input into a query:
+
+```php
+// Vulnerable: do not do this
+$db->query("SELECT id, name FROM users WHERE email = '" . $_POST['email'] . "'");
+```
+
+See [SQL query execution with the Db class](/docs/{{< param "doc_version" >}}/db-sql-query-execution/) and [with the Query Builder](/docs/{{< param "doc_version" >}}/query-builder-sql-query-execution/) for more examples.
+
+### Check Table Names, Column Names and Sort Orders
+
+PDO placeholders only work for values. Table names, column names and `ORDER BY` clauses cannot be bound, so compare them with a list of allowed values when they come from the user:
+
+```php
+$allowed = ['name', 'email', 'created_at'];
+$orderBy = in_array($_GET['sort'] ?? '', $allowed, true) ? $_GET['sort'] : 'name';
+
+$db->select('users', ['id', 'name'], [], ['orderBy' => $orderBy]);
+```
+
+## Turning Debug Off in Production
+
+The debug mode displays the SQL queries on the page. Use it during development only, or register the output with the `'silent'` mode instead of displaying it. See [Debugging](/docs/{{< param "doc_version" >}}/debugging-in-powerlitepdo/).

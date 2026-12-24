@@ -1,9 +1,10 @@
 ---
-title: "Query Builder - Selecting and Fetching Records"
-linkTitle: "Selecting and Fetching Records"
+title: "Query Builder: Build SELECT Queries with Fluent Methods"
+linkTitle: "Query Builder - Selecting and Fetching Records"
+url: /docs/1.0.0/query-builder-selecting-and-fetching-records/ # pinned: the permalinks are built from the title
 date: 2024-03-28T11:59:00+01:00
 draft: false
-description: "The QueryBuilder provides fluent methods for record selection, with added flexibility for joins, conditions, and parameters. Enhance your database operations with its comprehensive selection capabilities."
+description: "Build SELECT queries in PHP by chaining select(), from(), where(), orderBy(), groupBy() and limit(), then fetch the records with the Query Builder."
 
 noindex: false
 comments: false
@@ -27,6 +28,8 @@ images:
 ---
 
 This page provides a comprehensive guide on how to select records from a database and fetch the results with the Query Builder.
+
+The Query Builder chains one method per SQL clause, which suits queries built step by step, for example when a filter is optional. If all the parts of your query are known in advance, [`Db::select()`](/docs/{{< param "doc_version" >}}/db-selecting-and-fetching-records/#select) does the same work in a single call, and `Db` also has shortcuts for a single row, a single value or a count.
 
 <!--more-->
 
