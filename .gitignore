@@ -7,3 +7,8 @@ node_modules/
 MEMO.md
 
 PRIVATE
+.serena/
+
+# Hugo CSS cache: rebuilt at each build, goes stale when the npm packages change.
+# resources/_gen/images stays committed, it makes the builds faster.
+resources/_gen/assets/
