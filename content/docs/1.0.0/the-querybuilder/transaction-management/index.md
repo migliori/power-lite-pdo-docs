@@ -28,8 +28,8 @@ images:
 This page provides a practical guide with code samples for managing transactions using the `QueryBuilder` class in the PowerLitePdo library. The following methods are covered:
 
 - [QueryBuilder::transactionBegin](/docs/{{< param "doc_version">}}/query-builder-transaction-management/#transactionbegin)
-- [QueryBuilder::transactionCommit](/docs/{{< param "doc_version">}}/query-builder-transaction-management/#transactioncommit)
-- [QueryBuilder::transactionRollback](/docs/{{< param "doc_version">}}/query-builder-transaction-management/#transactionrollback)
+- [QueryBuilder::transactionCommit](/docs/{{< param "doc_version">}}/query-builder-transaction-management/#dbtransactioncommit)
+- [QueryBuilder::transactionRollback](/docs/{{< param "doc_version">}}/query-builder-transaction-management/#dbtransactionrollback)
 
 <!--more-->
 
