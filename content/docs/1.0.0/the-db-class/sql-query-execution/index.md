@@ -49,7 +49,7 @@ $db = $container->get(Db::class);
 
 <article>
 
-## query() {#query.mt-5}
+## query() {#query .mt-5}
 
 The `Db::query()` method is used to execute SQL queries. It takes a SQL statement as a string, an optional array of placeholders, and an optional debug mode.
 
@@ -198,7 +198,7 @@ In both examples, the `queryRow` method is used to execute a SQL query that retu
 
 <article>
 
-## Db::queryValue() {#queryValue.mt-5}
+## Db::queryValue() {#queryvalue .mt-5}
 
 ### Method Signature ### {#queryValueMethodSignature .mt-5}
 
@@ -245,7 +245,7 @@ In both examples, the `queryValue` method is used to execute a SQL query that re
 
 <article>
 
-## numRows() {#numRows.mt-5}
+## numRows() {#numrows .mt-5}
 
 The `Db::numRows` method is used to get the number of rows in the result set of the current query.
 

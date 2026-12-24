@@ -59,7 +59,7 @@ $db->transactionBegin();
 // Perform some database operations...
 ```
 
-## Db::transactionCommit {.mt-5}
+## Db::transactionCommit {#transactioncommit .mt-5}
 
 This method commits the current database transaction.
 
@@ -79,7 +79,7 @@ $db->transactionBegin();
 $db->transactionCommit(); // Commit the transaction
 ```
 
-## Db::transactionRollback
+## Db::transactionRollback {#transactionrollback}
 
 This method rolls back the current database transaction.
 
