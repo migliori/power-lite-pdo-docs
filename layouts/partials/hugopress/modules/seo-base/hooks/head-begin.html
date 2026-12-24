@@ -1,0 +1,5 @@
+{{/* Overrides hugomods/seo "base" module hook to add the canonical link. */}}
+{{- partial "seo/modules/base/index" .Page -}}
+{{- if ne .Page.Kind "404" }}
+  <link rel="canonical" href="{{ .Page.Permalink }}">
+{{- end }}
